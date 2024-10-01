@@ -145,14 +145,7 @@ export default function AboutUs() {
           </div>
         </section>
         <section title="Susunan organiasi">
-          <h2 className="title">SUSUNAN PENGAWAS, PENGURUS DAN MANAGEMENT</h2>
-          <div className="about-item human-item">
-            <span>PENGAWAS</span>
-            <div className="image-structure">
-              <img src="/images/dummy-picture.webp" alt="Dummy Profile" />
-            </div>
-            <div>Aang Nugraha SE, MM</div>
-          </div>
+          <h2 className="title">SUSUNAN PENGURUS DAN MANAGEMENT</h2>
           <div className="about-item human-item">
             <span>JAJARAN PENGURUS</span>
             <div className="pengurus">
@@ -207,13 +200,13 @@ export default function AboutUs() {
           </div>
         </section>
         <div className="about-item human-item">
-          <div className="title">JAJARAN MANAGEMENT</div>
+          <span>JAJARAN MANAGEMENT</span>
           <div className="pengurus">
             <div className="pengurus-item">
               <div className="image-structure">
                 <img src="/images/dummy-picture.webp" alt="Dummy Profile" />
               </div>
-              <div>DIREKTUR BISNIS</div>
+              <div>DIREKTUR PENGELOLA</div>
               <div>Nandang Hermawan</div>
               <div>
                 <ul>
@@ -263,6 +256,16 @@ export default function AboutUs() {
                     Tahun 2019 - 2024
                   </li>
                 </ul>
+              </div>
+            </div>
+            <div className="pengurus-item">
+              <div className="image-structure">
+                <img src="/images/dummy-picture.webp" alt="Dummy Profile" />
+              </div>
+              <div>DIREKTUR BISNIS</div>
+              <div>Yuha Margana</div>
+              <div>
+                <ul></ul>
               </div>
             </div>
           </div>

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { API_URL, DataBlog } from "../data";
 import moment from "moment";
-import { Image, notification, Spin } from "antd";
+import { Image, Modal, notification, Spin } from "antd";
 import {
   DislikeFilled,
   EyeFilled,
@@ -17,6 +17,7 @@ export default function BlogBySlug() {
   const [data, setData] = useState<DataBlog>();
   const [relevanData, setRelevanData] = useState<DataBlog[]>([]);
   const [loading, setLoading] = useState(false);
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
     (async () => {
@@ -42,16 +43,27 @@ export default function BlogBySlug() {
 
   const onLike = async () => {
     setLoading(true);
-    const res = await fetch(`${API_URL}/api/article/blogs/like`, {
-      method: "POST",
-      headers: {
-        "Content-type": "Application/json",
-      },
-      body: JSON.stringify({
-        id: data ? data.id : "1",
-        action: "like",
-      }),
-    });
+    if (count > 40) {
+      setLoading(false);
+      Modal.error({
+        title: <span className="text-red-500">Spamming</span>,
+        footer: [],
+        closable: true,
+        children: (
+          <div>
+            <p>
+              Mohon maaf anda terdeteksi untuk melakukan spam like ataupun
+              dislike ke artikel ini. Mohon refresh dan jangan spam halaman ini!
+            </p>
+            <p className="text-center my-2">Terima kasih atas perhatiannya</p>
+          </div>
+        ),
+      });
+      return;
+    }
+    const res = await fetch(
+      `${API_URL}/api/article/blogs/like?id=${data ? data.id : ""}&action=like`
+    );
     if (res.ok) {
       await getData();
     } else {
@@ -59,20 +71,34 @@ export default function BlogBySlug() {
         message: "Aksi menyukai post ini gagal. Coba lagi nanti!",
       });
     }
+    setCount((prev) => prev + 1);
     return setLoading(false);
   };
   const onDislike = async () => {
     setLoading(true);
-    const res = await fetch(`${API_URL}/api/article/blogs/like`, {
-      method: "POST",
-      headers: {
-        "Content-type": "Application/json",
-      },
-      body: JSON.stringify({
-        id: data ? data.id : "1",
-        action: "dislike",
-      }),
-    });
+    if (count > 40) {
+      setLoading(false);
+      Modal.error({
+        title: <span className="text-red-500">Spamming</span>,
+        footer: [],
+        closable: true,
+        children: (
+          <div>
+            <p>
+              Mohon maaf anda terdeteksi untuk melakukan spam like ataupun
+              dislike ke artikel ini. Mohon refresh dan jangan spam halaman ini!
+            </p>
+            <p className="text-center my-2">Terima kasih atas perhatiannya</p>
+          </div>
+        ),
+      });
+      return;
+    }
+    const res = await fetch(
+      `${API_URL}/api/article/blogs/like?id=${
+        data ? data.id : ""
+      }&action=dislike`
+    );
     if (res.ok) {
       await getData();
     } else {
@@ -80,6 +106,7 @@ export default function BlogBySlug() {
         message: "Aksi tidak menyukai post ini gagal. Coba lagi nanti!",
       });
     }
+    setCount((prev) => prev + 1);
     return setLoading(false);
   };
 

@@ -48,7 +48,7 @@ export default function MainBlog() {
             align="center"
             pageSize={10}
             total={total}
-            onChange={(page, pageSize) => {
+            onChange={(page) => {
               setPage(page);
             }}
           />

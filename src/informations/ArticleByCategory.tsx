@@ -103,7 +103,7 @@ export default function ArticleByCategory() {
         total={total}
         align="end"
         style={{ marginTop: 40 }}
-        onChange={(page, pageSize) => {
+        onChange={(page) => {
           setPage(page);
         }}
       />
