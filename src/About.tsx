@@ -1,13 +1,20 @@
-import { ArrowRightOutlined } from "@ant-design/icons";
-import { Image } from "antd";
+import { CheckCircleFilled, SafetyCertificateOutlined } from "@ant-design/icons";
 import { Helmet } from "react-helmet";
-import {
-  dataManajemen,
-  dataPengelola,
-  dataPengurus,
-  OrganizationUtil,
-} from "./components/utils/OranizationUtils";
-import ScrollAnimation from "react-animate-on-scroll";
+import { OrganizationChart } from "./components/utils/OranizationUtils";
+
+const misiList = [
+  "Menyediakan akses mudah dan cepat terhadap layanan kredit bagi para pensiunan.",
+  "Memberikan solusi finansial yang aman dan nyaman, dengan proses yang cepat dan tepat.",
+  "Memberikan layanan pelanggan yang ramah dan profesional, serta solusi yang disesuaikan dengan kebutuhan setiap pensiunan.",
+  "Terus berinovasi dalam menyediakan produk dan layanan yang relevan dan bermanfaat bagi pensiunan.",
+];
+
+const nilaiList = [
+  "Kami beroperasi dengan kejujuran dan etika yang tinggi dalam semua aspek bisnis kami.",
+  "Kami berkomitmen untuk memberikan layanan terbaik dan solusi yang sesuai dengan kebutuhan pensiunan.",
+  "Membangun kepercayaan dengan memberikan pelayanan yang transparan dan dapat diandalkan.",
+  "Memahami dan menghargai kebutuhan serta kekhawatiran para pensiunan, dan memberikan solusi yang mendukung kesejahteraan mereka.",
+];
 
 export default function About() {
   return (
@@ -33,231 +40,119 @@ export default function About() {
           name="description"
           content="KOPJASFAS merupakan sebuah badan koperasi yang didirikan berdasarkan Badan Hukum Republik Indonesia yang berkedudukan di Kabupaten Bandung, akta pendiriannya dimuat dalam Akta Notaris Rasjun Abdul Rahman, SH, M.Kn. Nomor : 02 tanggal 16 Januari 2015 yang telah disahkan oleh Menteri Hukum dan Hak Asasi Manusia Republik Indonesia Nomor AHU-182.AH.02.01 Tahun 2013 Tanggal 18 Juni 2013. Saat ini fokus bisnis KOPJASFAS adalah menjadi penyedia jasa pemasaran penyaluran Pembiayaan Pensiun. KOPJASFAS para personilnya mulai dari jajaran Manajemen sampai para pelaksana di lapangan diisi oleh orang-orang yang memiliki kompetensi dan pengalaman dalam bisnis pensiun lebih dari 10 tahun dan berbagai disiplin ilmu yang di perlukan."
         />
-        <title>About | KOPJASFAS</title>
+        <title>Tentang Kami | KOPJASFAS</title>
       </Helmet>
-      <div className="pageLayout bg-gradient-to-br from-orange-50 to-green-100">
-        <section title="Legalitas dan Tentang KOPJASFAS" className="my-22">
-          <ScrollAnimation
-            animateIn="flipInY"
-            animateOut="flipOutY"
-            initiallyVisible={true}
-          >
-            <h1 className="font-bold text-center text-2xl drop-shadow-md my-8 italic">
-              About Us
+
+      <div className="pageLayout">
+        {/* Page Banner */}
+        <section className="bg-gradient-to-br from-emerald-900 via-slate-900 to-emerald-950 text-white py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-emerald-200 mb-4">
+              <SafetyCertificateOutlined />
+              <span>Profil &amp; Legalitas</span>
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              Tentang KOPJASFAS
             </h1>
-          </ScrollAnimation>
-          <article
-            title="Legalitas dan Tentang KOPJASFAS"
-            className="px-5 py-4 sm:px-32 text-justify"
-          >
-            <p className="text-sm" style={{ lineHeight: 2 }}>
-              <span className="font-bold">
+            <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              Mengenal lebih dekat legalitas, visi, misi, nilai-nilai, serta jajaran
+              pengurus dan manajemen Koperasi Jasa Fadillah Aqila Sejahtra.
+            </p>
+          </div>
+        </section>
+
+        {/* Legalitas */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm space-y-5 text-slate-600 text-sm sm:text-base leading-relaxed text-justify">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Legalitas &amp; Latar Belakang
+            </h2>
+            <p>
+              <strong className="text-slate-900">
                 Koperasi Jasa Fadillah Aqila Sejahtra (KOPJASFAS)
-              </span>{" "}
+              </strong>{" "}
               merupakan Badan Koperasi yang didirikan berdasarkan Hukum Republik
-              Indonesia yang berkedudukan di Kabupaten Bandung, akta
-              pendiriannya dimuat dalam Akta Notaris Rasjun Abdul Rahman, SH,
-              M.Kn. Nomor : 02 tanggal 16 Januari 2015 yang telah disahkan oleh
-              Menteri Hukum dan Hak Asasi Manusia Republik Indonesia Nomor
-              AHU-182.AH.02.01 Tahun 2013 Tanggal 18 Juni 2013. Saat ini fokus
-              bisnis KOPJASFAS adalah menjadi penyedia jasa pemasaran penyaluran
-              Pembiayaan Pensiun. KOPJASFAS para personilnya mulai dari jajaran
-              Manajemen sampai para pelaksana di lapangan diisi oleh orang-orang
-              yang memiliki kompetensi dan pengalaman dalam bisnis pensiun lebih
-              dari 10 tahun dan berbagai disiplin ilmu yang di perlukan.
+              Indonesia yang berkedudukan di Kabupaten Bandung, akta pendiriannya
+              dimuat dalam Akta Notaris Rasjun Abdul Rahman, SH, M.Kn. Nomor : 02
+              tanggal 16 Januari 2015 yang telah disahkan oleh Menteri Hukum dan
+              Hak Asasi Manusia Republik Indonesia Nomor AHU-182.AH.02.01 Tahun
+              2013 Tanggal 18 Juni 2013. Saat ini fokus bisnis KOPJASFAS adalah
+              menjadi penyedia jasa pemasaran penyaluran Pembiayaan Pensiun.
+              KOPJASFAS para personilnya mulai dari jajaran Manajemen sampai para
+              pelaksana di lapangan diisi oleh orang-orang yang memiliki kompetensi
+              dan pengalaman dalam bisnis pensiun lebih dari 10 tahun dan berbagai
+              disiplin ilmu yang diperlukan.
             </p>
-            <p style={{ lineHeight: 2 }} className="text-sm mt-4">
-              Terkahir kali dilakukan Perubahan Anggaran Dasar (PAD) sesuai
-              dengan regulasi Keputusan Kementrian Hukum Republik Indonesia
-              No.16 Tahun 2024 tentang pengesahan perubahan anggaran dasar
-              koperasi Jasa Fadillah Aqila Sejahtra dengan Nomor
-              AHU-0003870.AH.01.38.TAHUN 2024 pada tanggal 24 Desember 2024
-              melalui Notaris Dian Indrawaty Gunawan, S.H.
+            <p>
+              Terakhir kali dilakukan Perubahan Anggaran Dasar (PAD) sesuai dengan
+              regulasi Keputusan Kementerian Hukum Republik Indonesia No. 16 Tahun
+              2024 tentang pengesahan perubahan anggaran dasar Koperasi Jasa
+              Fadillah Aqila Sejahtra dengan Nomor AHU-0003870.AH.01.38.TAHUN 2024
+              pada tanggal 24 Desember 2024 melalui Notaris Dian Indrawaty Gunawan,
+              S.H.
             </p>
-            {/* <div className="my-5 flex justify-around gap-5 flex-wrap">
-              <ScrollAnimation
-                animateIn="bounceInRight"
-                animateOut="bounceOutLeft"
-              >
-                <div className="min-w-[300px] bg-gradient-to-br from-green-400 to-blue-500 p-3 rounded shadow-md text-gray-200">
-                  <p className="font-bold">NIK</p>
-                  <p>3204100100001</p>
-                </div>
-              </ScrollAnimation>
-              <ScrollAnimation
-                animateIn="bounceInRight"
-                animateOut="bounceOutLeft"
-                delay={100}
-              >
-                <div className="min-w-[300px] bg-gradient-to-br from-green-400 to-blue-500 p-3 rounded shadow-md text-gray-200">
-                  <p className="font-bold">NIB</p>
-                  <p>1503240232921</p>
-                </div>
-              </ScrollAnimation>
-              <ScrollAnimation
-                animateIn="bounceInRight"
-                animateOut="bounceOutLeft"
-                delay={200}
-              >
-                <div className="min-w-[300px] bg-gradient-to-br from-green-400 to-blue-500 p-3 rounded shadow-md text-gray-200">
-                  <p className="font-bold">NPWP</p>
-                  <p>74.453.085.8-444.000</p>
-                </div>
-              </ScrollAnimation>
-            </div> */}
-          </article>
+          </div>
         </section>
 
-        <section
-          title="Visi, Misi dan Nilai-nilai KOPJASFAS"
-          className="my-32 p-3 text-gray-200 flex flex-col gap-5"
-        >
-          <div className="flex flex-wrap gap-5">
-            <div className="min-w-[350px] sm:flex-1 p-3 bg-gradient-to-br from-blue-400 to-green-500 rounded">
-              <ScrollAnimation animateIn="fadeIn">
-                <h3 className="font-bold my-2  text-center">Visi</h3>
-                <p style={{ lineHeight: 2 }} className="text-sm">
-                  Menjadi penyedia layanan kredit pensiunan terdepan yang
+        {/* Visi Misi & Nilai */}
+        <section className="bg-white border-y border-slate-200/80 py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-8 shadow-md flex flex-col justify-center">
+                <h3 className="text-lg font-extrabold uppercase tracking-wider text-emerald-200 mb-3">
+                  Visi
+                </h3>
+                <p className="text-base sm:text-lg font-medium leading-relaxed">
+                  &ldquo;Menjadi penyedia layanan kredit pensiunan terdepan yang
                   membantu pensiunan menikmati kehidupan yang lebih baik melalui
-                  solusi finansial yang mudah, aman, dan terpercaya.
+                  solusi finansial yang mudah, aman, dan terpercaya.&rdquo;
                 </p>
-              </ScrollAnimation>
-            </div>
-            <div className="min-w-[350px] sm:flex-1 p-3 bg-gradient-to-br from-green-400 to-blue-500 rounded">
-              <ScrollAnimation animateIn="fadeIn">
-                <h3 className="font-bold my-2 text-center">Misi</h3>
-                <ul style={{ lineHeight: 2 }} className="text-sm">
-                  <li className="flex gap-2">
-                    <span>
-                      <ArrowRightOutlined />
-                    </span>
-                    <span>
-                      Menyediakan akses mudah dan cepat terhadap layanan kredit
-                      bagi para pensiunan.
-                    </span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span>
-                      <ArrowRightOutlined />
-                    </span>
-                    <span>
-                      Memberikan solusi finansial yang aman dan nyaman, dengan
-                      proses yang cepat dan tepat.
-                    </span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span>
-                      <ArrowRightOutlined />
-                    </span>
-                    <span>
-                      Memberikan layanan pelanggan yang ramah dan profesional,
-                      serta solusi yang disesuaikan dengan kebutuhan setiap
-                      pensiunan.
-                    </span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span>
-                      <ArrowRightOutlined />
-                    </span>
-                    <span>
-                      Terus berinovasi dalam menyediakan produk dan layanan yang
-                      relevan dan bermanfaat bagi pensiunan.
-                    </span>
-                  </li>
+              </div>
+
+              <div className="rounded-2xl bg-slate-50 border border-slate-200 p-8">
+                <h3 className="text-lg font-extrabold uppercase tracking-wider text-slate-900 mb-4">
+                  Misi
+                </h3>
+                <ul className="space-y-3 text-sm sm:text-base text-slate-700">
+                  {misiList.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <CheckCircleFilled className="text-emerald-600 mt-1 shrink-0" />
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  ))}
                 </ul>
-              </ScrollAnimation>
+              </div>
             </div>
-          </div>
-          <div className="min-w-[350px] sm:flex-1 p-3 bg-gradient-to-br from-orange-400 to-green-500 rounded">
-            <ScrollAnimation animateIn="fadeIn">
-              <h3 className="font-bold my-2 text-center">Nilai - nilai</h3>
-            </ScrollAnimation>
-            <ScrollAnimation animateIn="fadeIn" delay={100}>
-              <ul style={{ lineHeight: 2 }} className="text-sm">
-                <li className="flex gap-2">
-                  <span>
-                    <ArrowRightOutlined />
-                  </span>
-                  <span>
-                    Kami beroperasi dengan kejujuran dan etika yang tinggi dalam
-                    semua aspek bisnis kami.
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <span>
-                    <ArrowRightOutlined />
-                  </span>
-                  <span>
-                    Kami berkomitmen untuk memberikan layanan terbaik dan solusi
-                    yang sesuai dengan kebutuhan pensiunan.
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <span>
-                    <ArrowRightOutlined />
-                  </span>
-                  <span>
-                    Membangun kepercayaan dengan memberikan pelayanan yang
-                    transparan dan dapat diandalkan.
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <span>
-                    <ArrowRightOutlined />
-                  </span>
-                  <span>
-                    Memahami dan menghargai kebutuhan serta kekhawatiran para
-                    pensiunan, dan memberikan solusi yang mendukung
-                    kesejahteraan mereka.
-                  </span>
-                </li>
+
+            <div className="rounded-2xl bg-orange-50/70 border border-orange-200/80 p-8">
+              <h3 className="text-lg font-extrabold uppercase tracking-wider text-orange-900 mb-4">
+                Nilai - Nilai Perusahaan
+              </h3>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base text-slate-700">
+                {nilaiList.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <CheckCircleFilled className="text-orange-500 mt-1 shrink-0" />
+                    <span className="leading-relaxed">{item}</span>
+                  </li>
+                ))}
               </ul>
-            </ScrollAnimation>
+            </div>
           </div>
         </section>
-        <section className="my-32 p-3">
-          <h3 className="text-center my-5 font-bold text-xl drop-shadow">
-            Organization Structure
-          </h3>
-          <div className="flex justify-center my-10">
-            <Image src="/images/organization.png" />
+
+        {/* Organization Structure */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div>
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Struktur Organisasi
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 mt-2">
+                Susunan pengurus dan jajaran manajemen KOPJASFAS.
+              </p>
+            </div>
+            <OrganizationChart />
           </div>
-
-          {/* PENGURUS */}
-          <section className="my-22" title="Jajarang Pengelola">
-            <div className="my-8 font-bold text-xl text-center">
-              <h2>Jajarang Pengelola</h2>
-            </div>
-            <div className=" flex flex-wrap justify-center gap-4">
-              {dataPengelola.map((pengelola, i) => (
-                <OrganizationUtil data={pengelola} key={i} />
-              ))}
-            </div>
-          </section>
-
-          {/* PENGURUS */}
-          <section title="Jajarang Pengurus KOPJASFAS" className="my-22">
-            <div className="my-8 font-bold text-xl text-center">
-              <h2>Jajaran Pengurus</h2>
-            </div>
-            <div className=" flex flex-wrap justify-center gap-4">
-              {dataPengurus.map((pengurus, i) => (
-                <OrganizationUtil data={pengurus} key={i} />
-              ))}
-            </div>
-          </section>
-
-          {/* MANAJEMENT */}
-          <section title="Jajarang Manajemen KOPJASFAS" className="my-22">
-            <div className="my-8 font-bold text-xl text-center">
-              <h2>Jajaran Manajemen</h2>
-            </div>
-            <div className=" flex flex-wrap justify-center gap-4">
-              {dataManajemen.map((manajemen, i) => (
-                <OrganizationUtil data={manajemen} key={i} />
-              ))}
-            </div>
-          </section>
         </section>
       </div>
     </div>
