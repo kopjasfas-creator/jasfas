@@ -1,11 +1,12 @@
 import {
   ClockCircleOutlined,
+  CustomerServiceOutlined,
+  EnvironmentOutlined,
   GlobalOutlined,
   MailOutlined,
   PhoneOutlined,
   WhatsAppOutlined,
 } from "@ant-design/icons";
-import ScrollAnimation from "react-animate-on-scroll";
 import { Helmet } from "react-helmet";
 
 export default function Contact() {
@@ -32,72 +33,131 @@ export default function Contact() {
           name="description"
           content="Ingin mengetahui informasi tentang KOPJASFAS lebih lanjut? atau ingin secara langsung menghubungi KOPJASFAS?. Kami memiliki beberapa media sosial yang dijadikan sebagai media penyedia informasi bagi anda yang ingin mengenal KOPJASFAS lebih lanjut"
         />
-        <title>Contact | KOPJASFAS</title>
+        <title>Kontak | KOPJASFAS</title>
       </Helmet>
-      <div className="pageLayout p-3 bg-gradient-to-br from-orange-100 to-green-100 sm:px-32">
-        <ScrollAnimation
-          animateIn="flipInY"
-          animateOut="flipOutY"
-          initiallyVisible={true}
-        >
-          <div className="my-8 mt-22 font-bold text-center text-2xl italic">
-            <h1>Contacts</h1>
+
+      <div className="pageLayout">
+        <section className="bg-gradient-to-br from-emerald-900 via-slate-900 to-emerald-950 text-white py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-emerald-200 mb-4">
+              <CustomerServiceOutlined />
+              <span>Layanan Informasi &amp; Konsultasi</span>
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              Hubungi Kami
+            </h1>
+            <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              Kunjungi kantor operasional kami atau hubungi tim layanan pelanggan
+              KOPJASFAS untuk informasi produk dan pengajuan pembiayaan pensiun.
+            </p>
           </div>
-        </ScrollAnimation>
-        <section className="flex gap-2 bg-gradient-to-br from-green-400 to-blue-500 p-2 flex-wrap-reverse">
-          <div className="flex-1 sm:p-4 text-gray-100">
-            <div className="font-bold text-xl">KOPJASFAS</div>
-            <div className="my-5 text-sm flex flex-col gap-3">
-              <a
-                className="flex gap-3"
-                href={`https://wa.me/62881022157439?text=Hallo saya ingin mengajukan pertanyaan.`}
-                target="_blank"
-              >
-                <span>
-                  <WhatsAppOutlined />
-                </span>
-                <span>0881 - 0221 - 57439</span>
-              </a>
-              <a className="flex gap-3" href="tel:02263175461" target="_blank">
-                <span>
-                  <PhoneOutlined />
-                </span>
-                <span>(022) - 6317 - 5461</span>
-              </a>
-              <a
-                className="flex gap-3"
-                href="mailto:kopjasfas@kpfi.co.id"
-                target="_blank"
-              >
-                <span>
-                  <MailOutlined />
-                </span>
-                <span>kopjasfas@kpfi.co.id</span>
-              </a>
-              <a className="flex gap-3" href="/" target="_blank">
-                <span>
-                  <GlobalOutlined />
-                </span>
-                <span>www.kpfi.co.id</span>
-              </a>
-              <div className="flex gap-3">
-                <span>
-                  <ClockCircleOutlined />
-                </span>
-                <span>Senin - Jum'at, 08:00 - 17:00</span>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+              <div>
+                <h2 className="text-2xl font-extrabold text-slate-900 mb-2">
+                  KOPJASFAS
+                </h2>
+                <p className="text-sm text-slate-500 mb-8">
+                  Koperasi Jasa Fadillah Aqila Sejahtra
+                </p>
+
+                <div className="space-y-5 text-sm">
+                  <a
+                    className="flex items-center gap-4 text-slate-700 hover:text-emerald-700 transition-colors"
+                    href="https://wa.me/62881022157439?text=Hallo%20saya%20ingin%20mengajukan%20pertanyaan."
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-lg">
+                      <WhatsAppOutlined />
+                    </span>
+                    <div>
+                      <p className="text-xs text-slate-400">WhatsApp</p>
+                      <p className="font-semibold">0896-1963-8946</p>
+                    </div>
+                  </a>
+
+                  <a
+                    className="flex items-center gap-4 text-slate-700 hover:text-emerald-700 transition-colors"
+                    href="tel:02263175461"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 text-lg">
+                      <PhoneOutlined />
+                    </span>
+                    <div>
+                      <p className="text-xs text-slate-400">Telepon Kantor</p>
+                      <p className="font-semibold">(022) - 6317 - 5461</p>
+                    </div>
+                  </a>
+
+                  <a
+                    className="flex items-center gap-4 text-slate-700 hover:text-emerald-700 transition-colors"
+                    href="mailto:kopjasfas@kpfi.co.id"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0 text-lg">
+                      <MailOutlined />
+                    </span>
+                    <div>
+                      <p className="text-xs text-slate-400">Email</p>
+                      <p className="font-semibold">kopjasfas@kpfi.co.id</p>
+                    </div>
+                  </a>
+
+                  <a
+                    className="flex items-center gap-4 text-slate-700 hover:text-emerald-700 transition-colors"
+                    href="/"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 text-lg">
+                      <GlobalOutlined />
+                    </span>
+                    <div>
+                      <p className="text-xs text-slate-400">Website</p>
+                      <p className="font-semibold">www.kpfi.co.id</p>
+                    </div>
+                  </a>
+
+                  <div className="flex items-start gap-4 text-slate-700">
+                    <span className="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 text-lg">
+                      <EnvironmentOutlined />
+                    </span>
+                    <div>
+                      <p className="text-xs text-slate-400">Alamat Kantor</p>
+                      <p className="font-semibold leading-relaxed">
+                       Komplek Gading Regency Blok B1 No. 13, RT 08 RW 11, Kel. Cisaranten Endah, Kec. Arcamanik, Kota Bandung, Jawa Barat 40293
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-slate-700">
+                    <span className="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 text-lg">
+                      <ClockCircleOutlined />
+                    </span>
+                    <div>
+                      <p className="text-xs text-slate-400">Jam Operasional</p>
+                      <p className="font-semibold">
+                        Senin - Jum&apos;at, 08:00 - 17:00 WIB
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="flex-1 min-w-[300px] min-h-[300px]">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3357.244159001333!2d107.66571237074423!3d-6.935957552540499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68c2a80b351c59%3A0xdc3a3a307f39ab3c!2sJl.%20Gading%20Bar.%20II%2018%2C%20Cisaranten%20Endah%2C%20Kec.%20Arcamanik%2C%20Kota%20Bandung%2C%20Jawa%20Barat%2040292!5e1!3m2!1sid!2sid!4v1740470117250!5m2!1sid!2sid"
-              width="100%"
-              height="100%"
-              style={{ border: 0, borderRadius: 10 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+
+            <div className="lg:col-span-7 min-h-[380px] rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d848.8031739144246!2d107.67130992927859!3d-6.936670541585336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68c3005ef4272f%3A0xcec644e440109123!2sKOPJAS%20FAS!5e0!3m2!1sid!2sid!4v1797782497054!5m2!1sid!2sid"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: "380px" }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Peta Lokasi Kantor KOPJASFAS"
+              ></iframe>
+            </div>
           </div>
         </section>
       </div>
