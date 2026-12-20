@@ -1,5 +1,5 @@
 {
-  "name": "kpfi-page",
+  "name": "KOPJASFAS",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -12,21 +12,22 @@
   },
   "dependencies": {
     "@ant-design/icons": "^5.3.7",
+    "@tailwindcss/vite": "^4.0.8",
+    "animate.css": "^4.1.1",
     "antd": "^5.19.1",
-    "aos": "^3.0.0-beta.6",
-    "leaflet": "^1.9.4",
     "moment": "^2.30.1",
     "react": "^18.3.1",
+    "react-animate-on-scroll": "^2.1.9",
+    "react-apexcharts": "^1.7.0",
     "react-dom": "^18.3.1",
     "react-helmet": "^6.1.0",
-    "react-leaflet": "^4.2.1",
     "react-quill": "^2.0.0",
-    "react-router-dom": "^6.23.1"
+    "react-router-dom": "^6.23.1",
+    "tailwindcss": "^4.0.8"
   },
   "devDependencies": {
-    "@types/aos": "^3.0.7",
-    "@types/leaflet": "^1.9.12",
     "@types/react": "^18.3.3",
+    "@types/react-animate-on-scroll": "^2.1.8",
     "@types/react-dom": "^18.3.0",
     "@types/react-helmet": "^6.1.11",
     "@typescript-eslint/eslint-plugin": "^7.13.1",

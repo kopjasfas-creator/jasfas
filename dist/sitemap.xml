@@ -2,77 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kpfi.co.id/</loc>
-    <lastmod>2024-09-09</lastmod>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/tentang</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/about</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/mitra</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/partner</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/produk</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/product</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/kontak</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/contact</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel/kategori/kerja-sama</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog/kerja-sama/rapat-tahunan-anggota-dan-rakernas-tahun-buku-2024-tahun-2025</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel/kategori/kerja-sama/kerja-sama-dengan-koperasi-wahana-mulia</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog/kerja-sama/kerja-sama-dengan-bpr-bds</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel/kategori/kerja-sama/kerja-sama-dengan-bpr-bina-dana-swadaya</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog/kerja-sama/kerja-sama-dengan-bpr-sip</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel/kategori/kerja-sama/kerja-sama-dengan-bpr-sentral-investasi-prima</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog/kerja-sama/kerja-sama-dengan-bpr-dp-taspen</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel/kategori/kerja-sama/kerja-sama-dengan-bpr-dp-taspen</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog/kerja-sama/kerja-sama-dengan-koperasi-wahana-mulia</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel/kategori/kerja-sama/kerja-sama-dengan-pt-pos-indoensia</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog/teknologi</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel/kategori/teknologi</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog/pertanyaan-umum</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://kpfi.co.id/artikel/kategori/pertanyaan-umum</loc>
-    <lastmod>2024-09-09</lastmod>
-    <priority>1</priority>
-  </url>
-  <url>
-    <loc>https://kpfi.co.id/artikel/kategori/umum</loc>
-    <lastmod>2024-09-09</lastmod>
+    <loc>https://kpfi.co.id/blog/umum</loc>
+    <lastmod>2025-02-25</lastmod>
     <priority>1</priority>
   </url>
 </urlset>
