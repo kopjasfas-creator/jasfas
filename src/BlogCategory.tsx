@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { API_URL, ArticleUtil, IArticle } from "./components/utils/BlogUtils";
 import { Helmet } from "react-helmet";
-import { Input, Pagination, Spin } from "antd";
-import ScrollAnimation from "react-animate-on-scroll";
+import { Empty, Input, Pagination, Spin } from "antd";
+import { ArrowLeftOutlined, FolderOpenOutlined } from "@ant-design/icons";
 
 interface IBlogCategory {
   name: string;
@@ -15,46 +15,49 @@ interface IBlogCategory {
 export default function BlogCategory() {
   const params = useParams();
   const [category, setCategory] = useState<IBlogCategory>();
-  const [search, setSearch] = useState<string>();
+  const [search, setSearch] = useState<string>("");
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [resData, setResData] = useState<IArticle[]>();
+  const [resData, setResData] = useState<IArticle[]>([]);
 
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const res = await fetch(
-        `${API_URL}/api/article/blogs?slug=${params.slug}&page=${page}`
-      );
-      const result = await res.json();
-      const { data, name, total, desc, image } = result;
-      if (search) {
-        setResData(
-          data &&
+      try {
+        const res = await fetch(
+          `${API_URL}/api/article/blogs?slug=${params.slug}&page=${page}`
+        );
+        const result = await res.json();
+        const { data = [], name, total: totalCount = 0, desc, image } = result || {};
+        if (search) {
+          setResData(
             data.filter(
               (d: IArticle) =>
-                d.title.toLocaleLowerCase().includes(search.toLowerCase()) ||
-                d.slug.toLocaleLowerCase().includes(search.toLowerCase()) ||
-                d.description
-                  .toLocaleLowerCase()
-                  .includes(search.toLowerCase()) ||
-                d.keyword.toLocaleLowerCase().includes(search.toLowerCase())
+                d.title.toLowerCase().includes(search.toLowerCase()) ||
+                d.slug.toLowerCase().includes(search.toLowerCase()) ||
+                d.description.toLowerCase().includes(search.toLowerCase()) ||
+                d.keyword.toLowerCase().includes(search.toLowerCase())
             )
-        );
-      } else {
-        setResData(data);
+          );
+        } else {
+          setResData(data);
+        }
+        setTotal(totalCount);
+        setCategory({
+          name,
+          desc,
+          image,
+          slug: params.slug as string,
+        });
+      } catch {
+        setResData([]);
+      } finally {
+        setLoading(false);
       }
-      setTotal(total);
-      setCategory({
-        name,
-        desc,
-        image,
-        slug: params.slug as string,
-      });
-      setLoading(false);
     })();
-  }, [page, search]);
+  }, [page, search, params.slug]);
+
   return (
     <div>
       <Helmet>
@@ -85,57 +88,78 @@ export default function BlogCategory() {
         />
         <meta property="og:site_name" content={`${category?.name} KOPJASFAS`} />
         <meta name="description" content={category?.desc} />
-        <title>{category?.name} | KOPJASFAS</title>
+        <title>{category?.name || "Kategori"} | KOPJASFAS</title>
       </Helmet>
-      <Spin spinning={loading}>
-        <section
-          title={
-            "Daftar Artikel KOPJASFAS Kategori " + category && category?.name
-          }
-          className="pageLayout p-3 bg-gradient-to-br from-orange-100 to-green-100 sm:px-32"
-        >
-          <ScrollAnimation
-            animateIn="flipInY"
-            animateOut="flipOutY"
-            initiallyVisible={true}
-          >
-            <div className="my-8 mt-22 font-bold text-center text-2xl italic">
-              <h1>{category && category.name.toUpperCase()}</h1>
-            </div>
-          </ScrollAnimation>
-          <div className="mb-5 flex justify-end">
-            <div className="w-[300px]">
-              <Input.Search
-                placeholder="Search"
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {resData &&
-              resData.map((d, i) => (
-                <ScrollAnimation
-                  key={i}
-                  delay={i * 100}
-                  animateIn="bounceInLeft"
-                  initiallyVisible={true}
-                >
-                  <ArticleUtil data={d} />
-                </ScrollAnimation>
-              ))}
-          </div>
-          <div className="flex justify-end my-4">
-            <Pagination
-              className="bg-gray-50"
-              pageSize={10}
-              total={total}
-              onChange={(page) => {
-                setPage(page);
-              }}
-            />
+
+      <div className="pageLayout">
+        <section className="bg-gradient-to-br from-emerald-900 via-slate-900 to-emerald-950 text-white py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-emerald-200 mb-4">
+              <FolderOpenOutlined />
+              <span>Kategori Artikel</span>
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              {category?.name ? category.name.toUpperCase() : "MEMUAT..."}
+            </h1>
+            {category?.desc && (
+              <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                {category.desc}
+              </p>
+            )}
           </div>
         </section>
-      </Spin>
+
+        <Spin spinning={loading}>
+          <section
+            title={"Daftar Artikel KOPJASFAS Kategori " + (category?.name || "")}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20"
+          >
+            <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+              >
+                <ArrowLeftOutlined />
+                <span>Kembali ke Semua Kategori</span>
+              </Link>
+
+              <div className="w-full sm:w-[320px]">
+                <Input.Search
+                  placeholder="Cari artikel..."
+                  allowClear
+                  size="large"
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+            </div>
+
+            {resData && resData.length > 0 ? (
+              <div className="flex flex-wrap justify-center gap-6">
+                {resData.map((d) => (
+                  <ArticleUtil key={d.id || d.slug} data={d} />
+                ))}
+              </div>
+            ) : (
+              !loading && (
+                <div className="py-16 bg-white rounded-2xl border border-slate-200">
+                  <Empty description="Belum ada artikel dalam kategori ini" />
+                </div>
+              )
+            )}
+
+            {total > 10 && (
+              <div className="flex justify-center mt-10">
+                <Pagination
+                  current={page}
+                  pageSize={10}
+                  total={total}
+                  onChange={(newPage) => setPage(newPage)}
+                />
+              </div>
+            )}
+          </section>
+        </Spin>
+      </div>
     </div>
   );
 }

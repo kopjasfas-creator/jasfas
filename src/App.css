@@ -1,24 +1,77 @@
 @import "tailwindcss";
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  font-family: "JetBrains Mono", Cambria;
-  overflow-x: hidden;
-}
-.pageLayout {
-  margin-top: 40px;
-  padding-top: 15px;
-}
-#header-brand {
-  background-image: url("/images/bg-header2.jpg");
-  background-size: cover;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
-/* Mobile */
-@media only screen and (max-width: 600px) {
-  #header-brand {
-    background-size: 500px;
-  }
+.pageLayout {
+  padding-top: 72px;
+  min-height: calc(100vh - 200px);
+}
+
+.hero-bg {
+  background-image: linear-gradient(
+      135deg,
+      rgba(6, 78, 59, 0.92) 0%,
+      rgba(15, 23, 42, 0.88) 55%,
+      rgba(154, 52, 18, 0.82) 100%
+    ),
+    url("/images/bg-header2.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.prose-article p {
+  margin-bottom: 1rem;
+  line-height: 1.85;
+  color: #334155;
+}
+
+.prose-article h1,
+.prose-article h2,
+.prose-article h3 {
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-article ul,
+.prose-article ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose-article ul {
+  list-style-type: disc;
+}
+
+.prose-article ol {
+  list-style-type: decimal;
+}
+
+.prose-article img {
+  border-radius: 0.75rem;
+  margin: 1rem auto;
+  max-width: 100%;
 }

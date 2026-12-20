@@ -1,6 +1,6 @@
+import { WalletOutlined } from "@ant-design/icons";
 import { Helmet } from "react-helmet";
 import { dataProduct, ProductUtils } from "./components/utils/ProdutcsUtils";
-import ScrollAnimation from "react-animate-on-scroll";
 
 export default function Product() {
   return (
@@ -26,53 +26,58 @@ export default function Product() {
           name="description"
           content="KOPJASFAS memiliki 5 produk sendiri yang dapat dipilih sesuai dengan kebutuhan para pensiun yang sedang menghadapi masalah finansial. Produk kami terdiri Reguller dan Platinum serta sisa Gaji, yaitu Gold, Platinum, Platinum Lintas, Platinum Plus, dan Flash (Sisa Gaji)"
         />
-        <title>Product KOPJASFAS</title>
+        <title>Produk &amp; Layanan | KOPJASFAS</title>
       </Helmet>
-      <div className="pageLayout p-3 bg-gradient-to-br from-orange-100 to-green-100 sm:px-32">
-        <ScrollAnimation
-          animateIn="flipInY"
-          animateOut="flipOutY"
-          initiallyVisible={true}
-        >
-          <div className="my-8 mt-22 font-bold text-center text-2xl italic">
-            <h1>Our Product & Services</h1>
+
+      <div className="pageLayout">
+        <section className="bg-gradient-to-br from-emerald-900 via-slate-900 to-emerald-950 text-white py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-emerald-200 mb-4">
+              <WalletOutlined />
+              <span>Solusi Finansial Pensiunan</span>
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              Produk &amp; Layanan Kami
+            </h1>
+            <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              5 pilihan produk pembiayaan pensiun Taspen &amp; Asabri dengan proses
+              cepat, terintegrasi, dan monitoring real-time.
+            </p>
           </div>
-        </ScrollAnimation>
-        <div className="my-22 text-sm text-justify">
-          <p style={{ lineHeight: 2 }}>
-            <span className="font-bold">
-              Koperasi Jasa Fadillah Aqila Sejahtra (KOPJASFAS)
-            </span>{" "}
-            hadir dengan membawa solusi bagi para pensiunan Taspen/Asabri yang
-            sedang mengalami masalah finansial dengan 5 produk yang dapat anda
-            pilih sesuai dengan kebutuhan, yaitu Gold, Platinum, Platinum
-            Lintas, Platinum Plus, Flash Sisa Gaji. Pengajuan kami telah
-            menggunakan Sistem Informasi yang terintegrasi dengan database
-            terpusat sehingga proses pengajuan dapat berjalan dengan cepat dan
-            mudah untuk dimonitoring karena data ditampilkan secara realtime
-            setiap terjadi perubahan.
-          </p>
-          <p style={{ lineHeight: 2 }}>
-            Para pensiunan dapat secara langsung mendatangi kantor operasional
-            kami di setiap cabang yang tersedia maupun kantor operasional pusat
-            yang terletak di Jl. Gading Barat II No. 18 Gading Regensi Soekarno
-            Hatta, Kelurahan Cisaranten Endah Kecamatan Arcamani, Kota Bandung
-            Jawa Barat dengan membawa berkas-berkas yang diperlukan untuk
-            keperluan pengajuan pembiayaan
-          </p>
-        </div>
-        <div className="my-8 text-sm flex justify-center items-center gap-5 flex-wrap">
-          {dataProduct.map((d, i) => (
-            <ScrollAnimation
-              key={d.name}
-              animateIn="fadeIn"
-              animateOut="fadeOut"
-              delay={i * 100}
-            >
-              <ProductUtils data={d} />
-            </ScrollAnimation>
-          ))}
-        </div>
+        </section>
+
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed text-justify">
+            <p>
+              <strong className="text-slate-900">
+                Koperasi Jasa Fadillah Aqila Sejahtra (KOPJASFAS)
+              </strong>{" "}
+              hadir dengan membawa solusi bagi para pensiunan Taspen/Asabri yang
+              sedang mengalami masalah finansial dengan 5 produk yang dapat Anda
+              pilih sesuai dengan kebutuhan, yaitu Gold, Platinum, Platinum Lintas,
+              Platinum Plus, dan Flash Sisa Gaji. Pengajuan kami telah menggunakan
+              Sistem Informasi yang terintegrasi dengan database terpusat sehingga
+              proses pengajuan dapat berjalan dengan cepat dan mudah untuk dimonitor
+              secara real-time setiap terjadi perubahan.
+            </p>
+            <p>
+              Para pensiunan dapat secara langsung mendatangi kantor operasional
+              kami di setiap cabang yang tersedia maupun kantor operasional pusat
+              yang terletak di Jl. Gading Barat II No. 18 Gading Regensi Soekarno
+              Hatta, Kelurahan Cisaranten Endah Kecamatan Arcamanik, Kota Bandung,
+              Jawa Barat dengan membawa berkas-berkas yang diperlukan untuk keperluan
+              pengajuan pembiayaan.
+            </p>
+          </div>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20">
+          <div className="flex flex-wrap justify-center gap-6">
+            {dataProduct.map((d) => (
+              <ProductUtils key={d.name} data={d} />
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

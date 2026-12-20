@@ -1,7 +1,8 @@
-import { EyeOutlined } from "@ant-design/icons";
-import { Image, Typography } from "antd";
+import { ArrowRightOutlined, CalendarOutlined, EyeOutlined } from "@ant-design/icons";
+import { Image } from "antd";
 import moment from "moment";
-const { Paragraph } = Typography;
+import { Link } from "react-router-dom";
+
 export const API_URL = "https://sipboss.kpfi.co.id";
 
 export interface ICategory {
@@ -13,6 +14,7 @@ export interface ICategory {
   is_active: boolean;
   Blog: IArticle[];
 }
+
 export interface IArticle {
   id: string;
   title: string;
@@ -31,50 +33,75 @@ export interface IArticle {
 }
 
 export const CategoryUtil = ({ data }: { data: ICategory }) => (
-  <article className="relative w-[350px] h-[220px] rounded shadow-2xl">
-    <Image
-      src={API_URL + "/" + data.image}
-      className="rounded"
-      width={"100%"}
-      height={"100%"}
-    />
-    <a href={"/blog/" + data.slug}>
-      <div className="absolute w-full top-45 font-bold italic text-center bg-gradient-to-br from-orange-400 to-green-500 p-2 text-gray-100 drop-shadow-2xl shadow rounded hover:top-43 hover:scale-95">
-        <h2>{data.name.toUpperCase()}</h2>
+  <Link
+    to={"/blog/" + data.slug}
+    className="group flex flex-col w-full sm:w-[350px] rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+  >
+    <div className="relative h-48 overflow-hidden bg-slate-100">
+      <Image
+        src={API_URL + "/" + data.image}
+        alt={data.name}
+        preview={false}
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+        width="100%"
+        height="100%"
+      />
+    </div>
+    <div className="p-5 flex items-center justify-between gap-3">
+      <div className="min-w-0">
+        <h2 className="font-extrabold text-slate-900 text-base truncate group-hover:text-emerald-700 transition-colors">
+          {data.name.toUpperCase()}
+        </h2>
+        {data.description && (
+          <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+            {data.description}
+          </p>
+        )}
       </div>
-    </a>
-  </article>
+      <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+        <ArrowRightOutlined />
+      </span>
+    </div>
+  </Link>
 );
+
 export const ArticleUtil = ({ data }: { data: IArticle }) => (
-  <a href={"/blog/" + data.Category.slug + "/" + data.slug}>
-    <div className="w-[350px] bg-gradient-to-br from-orange-400 to-green-500 text-gray-200 rounded shadow-2xl">
-      <div>
+  <Link
+    to={"/blog/" + data.Category.slug + "/" + data.slug}
+    className="group flex flex-col justify-between w-full sm:w-[350px] rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+  >
+    <div>
+      <div className="h-48 overflow-hidden bg-slate-100">
         <Image
           src={API_URL + "/" + data.image}
-          className="rounded"
-          width={"100%"}
+          alt={data.title}
+          preview={false}
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          width="100%"
+          height="100%"
         />
       </div>
-      <div className="p-3">
-        <p className="text-center font-bold">{data.title}</p>
-        <Paragraph
-          ellipsis={{
-            rows: 2,
-            expandable: "collapsible",
-          }}
-        >
-          <p className="text-gray-200 my-2">{data.description}</p>
-        </Paragraph>
-        <div className="text-xs flex justify-between opacity-90">
-          <div className="flex gap-2">
-            <EyeOutlined />
-            <p>{data.view}</p>
-          </div>
-          <p>
-            {moment(data.updated_at || data.created_at).format("DD/MM/YYYY")}
-          </p>
-        </div>
+      <div className="p-5">
+        <h3 className="font-extrabold text-slate-900 text-base leading-snug mb-2 line-clamp-2 group-hover:text-emerald-700 transition-colors">
+          {data.title}
+        </h3>
+        <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">
+          {data.description}
+        </p>
       </div>
     </div>
-  </a>
+
+    <div className="px-5 py-3.5 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between text-xs text-slate-500 font-medium">
+      <span className="inline-flex items-center gap-1.5">
+        <EyeOutlined className="text-emerald-600" />
+        <span>{data.view}</span>
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <CalendarOutlined className="text-emerald-600" />
+        <span>
+          {moment(data.updated_at || data.created_at).format("DD/MM/YYYY")}
+        </span>
+      </span>
+    </div>
+  </Link>
 );

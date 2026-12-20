@@ -1,4 +1,4 @@
-import ScrollAnimation from "react-animate-on-scroll";
+import { BankOutlined } from "@ant-design/icons";
 import { Helmet } from "react-helmet";
 import { dataPartner, PartnerUtil } from "./components/utils/PartnerUtils";
 
@@ -26,39 +26,43 @@ export default function Partner() {
           name="description"
           content="KOPJASFAS memiliki mitra kerja atau partner yang berpengalaman di bidang pembiayaan Pensiun, sehingga setiap proses pengajuan dapat berjalan dengan baik dan cepat. BPR BDS, BPR SIP, BPR DP TASPEN dan KOPDIT Wahana menjadi bagian dari kami yang berjuang bersama dalam menyalurkan pembiayaan kepada para pensiunan. jadikan hari tua mu sejahtera!"
         />
-        <title>Partner | KOPJASFAS</title>
+        <title>Mitra Kerjasama | KOPJASFAS</title>
       </Helmet>
-      <div className="pageLayout p-3 bg-gradient-to-br from-orange-100 to-green-100 sm:px-32">
-        <ScrollAnimation
-          animateIn="flipInY"
-          animateOut="flipOutY"
-          initiallyVisible={true}
-        >
-          <div className="my-8 mt-22 font-bold text-center text-2xl italic">
-            <h1>Our Partnership</h1>
+
+      <div className="pageLayout">
+        <section className="bg-gradient-to-br from-emerald-900 via-slate-900 to-emerald-950 text-white py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-emerald-200 mb-4">
+              <BankOutlined />
+              <span>Sinergi Perbankan &amp; Lembaga Keuangan</span>
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              Mitra Kerjasama Kami
+            </h1>
+            <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              &ldquo;Dengan sinergi yang kuat, mari kita bersama-sama menciptakan
+              nilai tambah dan memberikan manfaat nyata.&rdquo;
+            </p>
           </div>
-        </ScrollAnimation>
-        <div className="my-22 text-sm text-justify">
-          <p style={{ lineHeight: 2 }}>
-            Terima kasih banyak kami ucapkan kepada para mitra kerjasama kami
-            yang telah memberikan dukungan selama jalinan kerjasama ini
-            terjalin. Dukungan dan bantuan mitra kerja sangat berarti bagi kami
-            dalam mewujudkan visi misi dan keinginan kami untuk terus maju dan
+        </section>
+
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs text-slate-600 text-sm sm:text-base leading-relaxed text-justify">
+            Terima kasih banyak kami ucapkan kepada para mitra kerjasama kami yang
+            telah memberikan dukungan selama jalinan kerjasama ini terjalin.
+            Dukungan dan bantuan mitra kerja sangat berarti bagi kami dalam
+            mewujudkan visi misi dan keinginan kami untuk terus maju 
             berkembang.
-          </p>
-          <p className="italic font-bold text-center my-14 opacity-70">
-            {
-              '"Dengan sinergi yang kuat, mari kita bersama-sama menciptakan nilai tambah dan memberikan manfaat nyata"'
-            }
-          </p>
-        </div>
-        <div className="mt-20 flex flex-wrap justify-around gap-5">
-          {dataPartner.map((d, i) => (
-            <ScrollAnimation key={i} animateIn="bounceInLeft" delay={i * 150}>
-              <PartnerUtil data={d} />
-            </ScrollAnimation>
-          ))}
-        </div>
+          </div>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-20">
+          <div className="flex flex-wrap justify-center gap-6">
+            {dataPartner.map((d) => (
+              <PartnerUtil key={d.name} data={d} />
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );
